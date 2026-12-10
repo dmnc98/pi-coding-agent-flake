@@ -8,11 +8,11 @@
 
 buildNpmPackage rec {
   pname = "pi-coding-agent";
-  version = "1.8.0";
+  version = "1.9.1";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-${version}.tgz";
-    hash = "sha256-MrC6bcFRpMo+9GOE56YoNd9aeF90+BugzxHXvipdtrw=";
+    hash = "sha256-NfjcybmzPN3jQR+izoBoqZFCF6NEWl+7M9gl5o5POqQ=";
   };
 
   # Upstream tarball ships an old lockfileVersion-1 npm-shrinkwrap.json that
@@ -24,7 +24,7 @@ buildNpmPackage rec {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-YtgnLd+oKfaKRbMhk82RP1iGLcdNgYQnfCM8y5t3gVU=";
+  npmDepsHash = "sha256-pnzFiz914LuGXeHJ+LLXdFUTQ6haQkRKeE1gJiT0AP4=";
 
   # dist/ is prebuilt; matches upstream's `npm install -g --ignore-scripts`.
   dontNpmBuild = true;
